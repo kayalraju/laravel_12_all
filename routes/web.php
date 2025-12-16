@@ -8,6 +8,7 @@ use App\Http\Middleware\CountryCheck;
 use App\Http\Controllers\OneToOneRelationController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\Test\TestController;
+use App\Http\Controllers\OneToManyController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -49,6 +50,9 @@ Route::middleware('check1')->group(function () {
 Route::view('/testimonials', [crudController::class, 'testimonials'])->name('testimonials')->middleware(CountryCheck::class,);
 
 
+
+
+
 //crud application
 
 Route::get('/posts', [crudController::class, 'index'])->name('posts.index');
@@ -57,6 +61,9 @@ Route::post('/posts', [crudController::class, 'store'])->name('posts.store');
 Route::get('/posts/{id}/edit', [crudController::class, 'edit'])->name('posts.edit');
 Route::put('/posts/{id}', [crudController::class, 'update'])->name('posts.update');
 Route::delete('/posts/{id}', [crudController::class, 'destroy'])->name('posts.destroy');
+
+
+
 
 //custom authentication routes
 
@@ -69,8 +76,8 @@ Route::middleware('guest')->group(function () {
 
 //protected route
 Route::middleware('auth')->group(function () {
-   Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
-   Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
 //--------------Ajax section----------------//
@@ -87,11 +94,25 @@ Route::delete('/ajax/delete/{id}', [AjaxController::class, 'destroy'])->name('aj
 //one to one relationship routes
 Route::get('/author', [OneToOneRelationController::class, 'createAuthor'])->name('author');
 Route::post('/author/store', [OneToOneRelationController::class, 'storeAuthor'])->name('author.store');
+Route::get('/author/blog/{id}', [OneToOneRelationController::class, 'authorBlog'])->name('author.blog');
 Route::get('/blog', [OneToOneRelationController::class, 'createBlog'])->name('blog');
 Route::post('/blog/store', [OneToOneRelationController::class, 'storeBlog'])->name('blog.store');
 Route::get('/bloglist', [OneToOneRelationController::class, 'authorBlogList'])->name('blog.list');
 
+//one to many relationship routes
+Route::get('/create/deperment',[OneToManyController::class,'createDeperment'])->name('deperment');
+Route::post('/deperment/store', [OneToManyController::class, 'storeDeperment'])->name('deperment.store');
+Route::get('/create/employee', [OneToManyController::class, 'createEmployee'])->name('employee');
+Route::post('/employee/store', [OneToManyController::class, 'storeEmployee'])->name('employee.store');
+Route::get('/employee/deperment/list', [OneToManyController::class, 'employeedepermentList'])->name('employee.deperment.list');
+Route::get('/deperment/employee/list/{id}', [OneToManyController::class, 'depermentEmployeeList'])->name('deperment.employee.list');
+
+
 
 // for tseting
- Route::get('/test', [TestController::class,'index'])->name('test.view');
- Route::get('/test2', [TestController::class,'test2']);
+Route::get('/test', [TestController::class, 'index'])->name('test.view');
+Route::get('/test2', [TestController::class, 'test2']);
+
+
+
+

@@ -16,7 +16,7 @@ class CheckAgeMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         //global middleware
-        //echo "Middleware is executed before accessing the route.<br>";
+        // echo "Middleware is executed before accessing the route.<br>";
         // if($request->age < 18){
         //     die("You are not allowed to access this page.");
         //     // Redirect to home page if age is less than 18

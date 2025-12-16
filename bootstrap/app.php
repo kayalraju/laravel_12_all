@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
 
         //global middleware
-        $middleware->append(CheckAgeMiddleware::class);
+        //$middleware->append(CheckAgeMiddleware::class);
 
         //group middleware
         $middleware->appendToGroup('check1',[
