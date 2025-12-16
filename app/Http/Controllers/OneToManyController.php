@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Deperment;
+use App\Models\Department;
 use App\Models\Employee;
+
 
 class OneToManyController extends Controller
 {
@@ -15,7 +16,7 @@ class OneToManyController extends Controller
 
     public function storeDeperment(Request $request)
     {
-        $deparment = new Deperment();
+        $deparment = new Department();
         $deparment->name = $request->name;
         $deparment->save();
         return redirect()->route('employee');
@@ -23,7 +24,7 @@ class OneToManyController extends Controller
 
     public function createEmployee()
     {
-        $deparments = Deperment::all();
+        $deparments = Department::all();
         return view('onetomany.employee', compact('deparments'));
     }
 
@@ -34,12 +35,10 @@ class OneToManyController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email',
-            'deparments_id' => 'required'
+            'department_id' => 'required'
         ]);
-        if($request){
-            $deparment = Deperment::find($request->deparments_id);
-            $deparment->employees()->create($request->all());
-        }
+
+        Employee::create($request->all());
 
     
        

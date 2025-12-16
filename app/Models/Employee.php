@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Model
 {
-     protected $fillable = ['name', 'email', 'deparments_id'];
+     protected $fillable = ['name', 'email', 'department_id'];
 
     public function department()
     {
-        return $this->belongsTo(Deperment::class);
+        return $this->belongsTo(Department::class);
     }
 }
