@@ -17,12 +17,16 @@ return Application::configure(basePath: dirname(__DIR__))
 
         //global middleware
         //$middleware->append(CheckAgeMiddleware::class);
+        //$middleware->append(CountryCheck::class);
+
 
         //group middleware
         $middleware->appendToGroup('check1',[
             CountryCheck::class,
             AgeCheck::class,
         ]);
+
+        
 
         //we can create same group middleware
         // $middleware->appendToGroup('check2',[

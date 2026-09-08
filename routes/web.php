@@ -9,6 +9,7 @@ use App\Http\Controllers\OneToOneRelationController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\Test\TestController;
 use App\Http\Controllers\OneToManyController;
+use App\Http\Controllers\SessionController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -47,7 +48,7 @@ Route::middleware('check1')->group(function () {
 
 //Assign middleware to route
 
-Route::view('/testimonials', [crudController::class, 'testimonials'])->name('testimonials')->middleware(CountryCheck::class,);
+//Route::view('/testimonials', [crudController::class, 'testimonials'])->name('testimonials')->middleware(CountryCheck::class,);
 
 
 
@@ -61,7 +62,6 @@ Route::post('/posts', [crudController::class, 'store'])->name('posts.store');
 Route::get('/posts/{id}/edit', [crudController::class, 'edit'])->name('posts.edit');
 Route::put('/posts/{id}', [crudController::class, 'update'])->name('posts.update');
 Route::delete('/posts/{id}', [crudController::class, 'destroy'])->name('posts.destroy');
-
 
 
 
@@ -112,6 +112,16 @@ Route::get('/deperment/employee/list/{id}', [OneToManyController::class, 'deperm
 // for tseting
 Route::get('/test', [TestController::class, 'index'])->name('test.view');
 Route::get('/test2', [TestController::class, 'test2']);
+
+//session
+
+Route::get('/session', [SessionController::class, 'index'])->name('session.index');
+Route::get('/session/create', [SessionController::class, 'create'])->name('session.create');
+Route::post('/session', [SessionController::class, 'store'])->name('session.store');
+Route::get('/session/{id}', [SessionController::class, 'show'])->name('session.show');
+Route::get('/session/{id}/edit', [SessionController::class, 'edit'])->name('session.edit');
+Route::put('/session/{id}', [SessionController::class, 'update'])->name('session.update');
+Route::delete('/session/{id}', [SessionController::class, 'destroy'])->name('session.destroy');
 
 
 

@@ -76,11 +76,11 @@ class OneToOneRelationController extends Controller
         // //
 
         $blog = Blog::find($id);
-        $author_name = $blog->author->name;
-        //dd($author_name);
-        $blog_title = $blog->title;
-        dd($blog_title);
-        $blog_content = $blog->content;
+        // $author_name = $blog->author->name;
+        // dd($author_name);
+         $blog_title = $blog->title;
+         dd($blog_title);
+        // $blog_content = $blog->content;
         
     }
 }

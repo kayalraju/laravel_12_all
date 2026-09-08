@@ -24,7 +24,9 @@
             <th>Actions</th>
         </tr>
     </thead>
-    <tbody id="postList"></tbody>
+    <tbody id="postList">
+        
+    </tbody>
 </table>
 
 <!-- Create Post Form -->
